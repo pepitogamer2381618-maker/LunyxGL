@@ -1,9 +1,13 @@
 package com.lunyxgl.demo
 
 import android.app.Activity
+import android.graphics.Color
 import android.opengl.GLSurfaceView
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.TextView
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 
@@ -24,7 +28,34 @@ class MainActivity : Activity() {
                     or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             )
         }
-        setContentView(surface)
+
+        val root = FrameLayout(this)
+        root.addView(
+            surface,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        val info = TextView(this).apply {
+            text = "LUNYXGL\nOPENGL ES 3.0\nNATIVE RENDERER ACTIVE"
+            textSize = 22f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(32, 24, 32, 24)
+            setBackgroundColor(0x99081220.toInt())
+        }
+        root.addView(
+            info,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        )
+
+        setContentView(root)
     }
 
     override fun onResume() {
@@ -41,7 +72,7 @@ class MainActivity : Activity() {
         private val nativeRenderer = NativeRenderer()
 
         override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
-            nativeRenderer.nativeClear(0.035f, 0.055f, 0.10f, 1.0f)
+            nativeRenderer.nativeClear(0.02f, 0.18f, 0.45f, 1.0f)
         }
 
         override fun onSurfaceChanged(gl: GL10?, width: Int, height: Int) {
@@ -49,7 +80,7 @@ class MainActivity : Activity() {
         }
 
         override fun onDrawFrame(gl: GL10?) {
-            nativeRenderer.nativeClear(0.035f, 0.055f, 0.10f, 1.0f)
+            nativeRenderer.nativeClear(0.02f, 0.18f, 0.45f, 1.0f)
         }
     }
 }
