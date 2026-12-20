@@ -15,7 +15,6 @@ GLuint vertexBuffer = 0;
 GLsizei vertexCount = 0;
 GLint angleUniform = -1;
 GLint aspectUniform = -1;
-bool meshReady = false;
 
 void addQuad(std::vector<Vertex>& out,
              const std::array<float, 3>& a,
@@ -79,7 +78,6 @@ void buildMesh() {
                  static_cast<GLsizeiptr>(vertices.size() * sizeof(Vertex)),
                  vertices.data(), GL_STATIC_DRAW);
     vertexCount = static_cast<GLsizei>(vertices.size());
-    meshReady = true;
 }
 
 GLuint compileShader(GLenum type, const char* source) {
